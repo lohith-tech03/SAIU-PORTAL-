@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Browse Items | Campus Lost &amp; Found Portal</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <nav class="nav-container">
+      <a href="/" class="brand">
+        <span class="brand-badge">SU</span>
+        <span>Campus Lost &amp; Found</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">&#9776;</button>
+      <ul class="nav-links" id="navLinks"></ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="section-header">
+      <h2>Browse Lost &amp; Found Items</h2>
+      <span id="resultsCount" style="color:#64748b;font-weight:600;"></span>
+    </div>
+
+    <form id="filterForm" class="filter-bar">
+      <div class="form-group" style="margin-bottom:0;">
+        <label for="searchInput">Keyword</label>
+        <input type="text" id="searchInput" class="form-control" placeholder="Search item, description..." />
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label for="typeFilter">Type</label>
+        <select id="typeFilter" class="form-control">
+          <option value="all">All Types</option>
+          <option value="lost">Lost</option>
+          <option value="found">Found</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label for="categoryFilter">Category</label>
+        <select id="categoryFilter" class="form-control">
+          <option value="all">All Categories</option>
+          <option value="Electronics">Electronics</option>
+          <option value="Books">Books</option>
+          <option value="ID Cards">ID Cards</option>
+          <option value="Bags">Bags</option>
+          <option value="Accessories">Accessories</option>
+          <option value="Keys">Keys</option>
+          <option value="Clothing">Clothing</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label for="locationFilter">Campus Location</label>
+        <select id="locationFilter" class="form-control">
+          <option value="all">All Locations</option>
+          <option value="Academic Block A">Academic Block A</option>
+          <option value="Academic Block B">Academic Block B</option>
+          <option value="Central Library">Central Library</option>
+          <option value="Student Cafeteria">Student Cafeteria</option>
+          <option value="Main Auditorium">Main Auditorium</option>
+          <option value="Computer Lab">Computer Lab</option>
+          <option value="Sports Complex">Sports Complex</option>
+          <option value="Hostel Area">Hostel Area</option>
+          <option value="Parking Lot">Parking Lot</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label for="sortFilter">Sort by Date</label>
+        <select id="sortFilter" class="form-control">
+          <option value="newest">Newest First</option>
+          <option value="oldest">Oldest First</option>
+        </select>
+      </div>
+      <div style="display:flex;gap:0.5rem;">
+        <button type="submit" class="btn btn-primary">Apply</button>
+        <button type="button" id="resetFiltersBtn" class="btn btn-secondary">Reset</button>
+      </div>
+    </form>
+
+    <div id="browseAlert" class="alert"></div>
+    <div id="browseGrid" class="items-grid">
+      <div class="empty-state">Loading items...</div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Sai University &mdash; Campus Lost &amp; Found Portal</p>
+  </footer>
+
+  <script type="module" src="/js/browse.js"></script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Report Item | Campus Lost &amp; Found Portal</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <nav class="nav-container">
+      <a href="/" class="brand">
+        <span class="brand-badge">SU</span>
+        <span>Campus Lost &amp; Found</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">&#9776;</button>
+      <ul class="nav-links" id="navLinks"></ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="panel form-panel">
+      <h2 id="reportHeading" style="color:var(--navy);margin-bottom:0.4rem;">Report a Lost or Found Item</h2>
+      <p style="color:var(--muted);margin-bottom:1.25rem;font-size:0.93rem;">
+        Provide accurate details so the campus community can help reunite belongings with their owners.
+      </p>
+
+      <div id="reportAlert" class="alert"></div>
+
+      <form id="reportForm" enctype="multipart/form-data">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="type">Report Type *</label>
+            <select id="type" name="type" class="form-control" required>
+              <option value="lost">Lost Item</option>
+              <option value="found">Found Item</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="category">Category *</label>
+            <select id="category" name="category" class="form-control" required>
+              <option value="">Select category</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Books">Books</option>
+              <option value="ID Cards">ID Cards</option>
+              <option value="Bags">Bags</option>
+              <option value="Accessories">Accessories</option>
+              <option value="Keys">Keys</option>
+              <option value="Clothing">Clothing</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="title">Item Name *</label>
+          <input
+            type="text"
+            id="title"
+            name="title"
+            class="form-control"
+            placeholder="e.g. Blue Dell Laptop Charger"
+            minlength="2"
+            required
+          />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="location">Campus Location *</label>
+            <select id="location" name="location" class="form-control" required>
+              <option value="">Select location</option>
+              <option value="Academic Block A">Academic Block A</option>
+              <option value="Academic Block B">Academic Block B</option>
+              <option value="Central Library">Central Library</option>
+              <option value="Student Cafeteria">Student Cafeteria</option>
+              <option value="Main Auditorium">Main Auditorium</option>
+              <option value="Computer Lab">Computer Lab</option>
+              <option value="Sports Complex">Sports Complex</option>
+              <option value="Hostel Area">Hostel Area</option>
+              <option value="Parking Lot">Parking Lot</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="date">Date Lost / Found *</label>
+            <input type="date" id="date" name="date" class="form-control" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description *</label>
+          <textarea
+            id="description"
+            name="description"
+            class="form-control"
+            placeholder="Describe color, brand, distinguishing marks, or exact spot..."
+            minlength="10"
+            required
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="image">Upload Image (Optional, JPG/PNG up to 3 MB)</label>
+          <input type="file" id="image" name="image" class="form-control" accept="image/*" />
+        </div>
+
+        <div class="form-group">
+          <label for="imageUrl">Or Image URL (Optional)</label>
+          <input
+            type="url"
+            id="imageUrl"
+            name="imageUrl"
+            class="form-control"
+            placeholder="https://example.com/item-photo.jpg"
+          />
+        </div>
+
+        <button type="submit" id="submitReportBtn" class="btn btn-primary" style="width:100%;">
+          Submit Report
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Sai University &mdash; Campus Lost &amp; Found Portal</p>
+  </footer>
+
+  <script type="module" src="/js/report.js"></script>
+</body>
+</html>

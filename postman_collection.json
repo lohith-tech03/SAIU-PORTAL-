@@ -1,0 +1,268 @@
+{
+  "info": {
+    "name": "Sai University - Campus Lost and Found Portal API",
+    "description": "Postman collection with 10 test cases covering authentication, item CRUD, search/date sorting, invalid input validation, claim submission, and unauthorized access.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "authToken", "value": "" },
+    { "key": "adminToken", "value": "" },
+    { "key": "createdItemId", "value": "" },
+    { "key": "foundItemId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Register New Student (201 Created)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 201', () => pm.response.to.have.status(201));",
+              "const json = pm.response.json();",
+              "pm.test('Returns JWT token', () => pm.expect(json.token).to.be.a('string'));",
+              "pm.collectionVariables.set('authToken', json.token);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Rohan Verma\",\n  \"studentId\": \"SU2024CS055\",\n  \"email\": \"rohan.verma@saiuniversity.edu.in\",\n  \"password\": \"TestPass123!\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/register"
+      }
+    },
+    {
+      "name": "2. Login Student (200 OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.expect(json.success).to.eql(true);",
+              "pm.collectionVariables.set('authToken', json.token);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"aarav.sharma@saiuniversity.edu.in\",\n  \"password\": \"StudentPassword123!\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/login"
+      }
+    },
+    {
+      "name": "3. Get All Items with Date Sort (200 OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.test('Items array returned', () => pm.expect(json.items).to.be.an('array'));",
+              "const found = json.items.find(i => i.type === 'found' && i.status === 'open');",
+              "if (found) pm.collectionVariables.set('foundItemId', found._id);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/items?sort=newest"
+      }
+    },
+    {
+      "name": "4. Submit New Lost Item (201 Created)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 201', () => pm.response.to.have.status(201));",
+              "const json = pm.response.json();",
+              "pm.collectionVariables.set('createdItemId', json.item._id);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{authToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Blue Scientific Calculator\",\n  \"type\": \"lost\",\n  \"category\": \"Electronics\",\n  \"description\": \"Lost my Casio scientific calculator with a name label on the back cover.\",\n  \"location\": \"Academic Block A\",\n  \"date\": \"2026-11-29\"\n}"
+        },
+        "url": "{{baseUrl}}/api/items"
+      }
+    },
+    {
+      "name": "5. Get Individual Item by ID (200 OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.expect(json.item._id).to.eql(pm.collectionVariables.get('createdItemId'));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/items/{{createdItemId}}"
+      }
+    },
+    {
+      "name": "6. Invalid Input - Create Item Missing Fields (400 Bad Request)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 400', () => pm.response.to.have.status(400));",
+              "const json = pm.response.json();",
+              "pm.expect(json.success).to.eql(false);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{authToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Incomplete Item\"\n}"
+        },
+        "url": "{{baseUrl}}/api/items"
+      }
+    },
+    {
+      "name": "7. Update Existing Item (200 OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.expect(json.item.status).to.eql('resolved');"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{authToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"resolved\",\n  \"description\": \"Found it back in Academic Block A room 204.\"\n}"
+        },
+        "url": "{{baseUrl}}/api/items/{{createdItemId}}"
+      }
+    },
+    {
+      "name": "8. Submit Claim for Found Item (201 Created)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 201', () => pm.response.to.have.status(201));",
+              "const json = pm.response.json();",
+              "pm.expect(json.claim.status).to.eql('pending');"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{authToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"itemId\": \"{{foundItemId}}\",\n  \"proofDescription\": \"I can unlock the device/show the exact serial number and student ID match.\",\n  \"contactInfo\": \"aarav.sharma@saiuniversity.edu.in\"\n}"
+        },
+        "url": "{{baseUrl}}/api/claims"
+      }
+    },
+    {
+      "name": "9. Unauthorized Access Without Token (401 Unauthorized)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 401', () => pm.response.to.have.status(401));",
+              "const json = pm.response.json();",
+              "pm.expect(json.success).to.eql(false);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Test\",\n  \"type\": \"lost\",\n  \"category\": \"Other\",\n  \"description\": \"Testing unauthorized request\",\n  \"location\": \"Central Library\",\n  \"date\": \"2026-11-29\"\n}"
+        },
+        "url": "{{baseUrl}}/api/items"
+      }
+    },
+    {
+      "name": "10. Student Accessing Admin Stats (403 Forbidden)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 403', () => pm.response.to.have.status(403));",
+              "const json = pm.response.json();",
+              "pm.expect(json.success).to.eql(false);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }],
+        "url": "{{baseUrl}}/api/admin/stats"
+      }
+    }
+  ]
+}

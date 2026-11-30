@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Item Details | Campus Lost &amp; Found Portal</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <nav class="nav-container">
+      <a href="/" class="brand">
+        <span class="brand-badge">SU</span>
+        <span>Campus Lost &amp; Found</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">&#9776;</button>
+      <ul class="nav-links" id="navLinks"></ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div style="margin-bottom:1.25rem;">
+      <a href="/browse.html" class="btn btn-secondary btn-sm">&larr; Back to Browse</a>
+    </div>
+
+    <div id="itemAlert" class="alert"></div>
+    <div id="itemDetailContainer">
+      <div class="empty-state">Loading item details...</div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Sai University &mdash; Campus Lost &amp; Found Portal</p>
+  </footer>
+
+  <script type="module" src="/js/item.js"></script>
+</body>
+</html>

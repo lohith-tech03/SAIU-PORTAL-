@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Dashboard | Campus Lost &amp; Found Portal</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <nav class="nav-container">
+      <a href="/" class="brand">
+        <span class="brand-badge">SU</span>
+        <span>Campus Lost &amp; Found</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">&#9776;</button>
+      <ul class="nav-links" id="navLinks"></ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="section-header">
+      <div>
+        <h2 id="welcomeHeading">My Dashboard</h2>
+        <p id="userMeta" style="color:var(--muted);font-size:0.93rem;"></p>
+      </div>
+      <div style="display:flex;gap:0.65rem;">
+        <a href="/report.html?type=lost" class="btn btn-primary btn-sm">+ Report Lost</a>
+        <a href="/report.html?type=found" class="btn btn-gold btn-sm">+ Report Found</a>
+      </div>
+    </div>
+
+    <div id="dashboardAlert" class="alert"></div>
+
+    <section style="margin-bottom:2.5rem;">
+      <h3 style="color:var(--navy);margin-bottom:1rem;">My Reported Listings</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Item Name</th>
+              <th>Type</th>
+              <th>Category</th>
+              <th>Location</th>
+              <th>Date</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="myItemsBody">
+            <tr><td colspan="7" style="text-align:center;">Loading your listings...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h3 style="color:var(--navy);margin-bottom:1rem;">My Submitted Claims</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Location</th>
+              <th>Proof Provided</th>
+              <th>Claim Status</th>
+              <th>Admin Remarks</th>
+            </tr>
+          </thead>
+          <tbody id="myClaimsBody">
+            <tr><td colspan="5" style="text-align:center;">Loading your claims...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Edit Listing Modal -->
+  <div class="modal-backdrop" id="editModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 style="color:var(--navy);">Edit Listing</h3>
+        <button type="button" id="closeModalBtn" class="btn btn-secondary btn-sm">&times;</button>
+      </div>
+      <form id="editItemForm">
+        <input type="hidden" id="editItemId" />
+        <div class="form-group">
+          <label for="editTitle">Item Name</label>
+          <input type="text" id="editTitle" class="form-control" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editCategory">Category</label>
+            <select id="editCategory" class="form-control" required>
+              <option value="Electronics">Electronics</option>
+              <option value="Books">Books</option>
+              <option value="ID Cards">ID Cards</option>
+              <option value="Bags">Bags</option>
+              <option value="Accessories">Accessories</option>
+              <option value="Keys">Keys</option>
+              <option value="Clothing">Clothing</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="editStatus">Status</label>
+            <select id="editStatus" class="form-control" required>
+              <option value="open">Open</option>
+              <option value="claimed">Claimed</option>
+              <option value="resolved">Resolved</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="editLocation">Location</label>
+          <input type="text" id="editLocation" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label for="editDescription">Description</label>
+          <textarea id="editDescription" class="form-control" required></textarea>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:0.65rem;">
+          <button type="button" id="cancelEditBtn" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Sai University &mdash; Campus Lost &amp; Found Portal</p>
+  </footer>
+
+  <script type="module" src="/js/dashboard.js"></script>
+</body>
+</html>

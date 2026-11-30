@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sai University | Campus Lost &amp; Found Portal</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <nav class="nav-container">
+      <a href="/" class="brand">
+        <span class="brand-badge">SU</span>
+        <span>Campus Lost &amp; Found</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">&#9776;</button>
+      <ul class="nav-links" id="navLinks"></ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <h1>Sai University Campus Lost &amp; Found Portal</h1>
+          <p>
+            Lost something on campus or found a fellow student's belonging? Report items, search listings by
+            building and category, and submit ownership claims securely.
+          </p>
+          <div class="hero-actions">
+            <a href="/report.html?type=lost" class="btn btn-gold">Report Lost Item</a>
+            <a href="/report.html?type=found" class="btn btn-outline">Report Found Item</a>
+            <a href="/browse.html" class="btn btn-outline">Browse All Items</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <h2>Quick Search</h2>
+          <form id="heroSearchForm">
+            <div class="form-group">
+              <label for="heroSearchInput" style="color:#e2e8f0;">Search by item name or location</label>
+              <input
+                type="text"
+                id="heroSearchInput"
+                class="form-control"
+                placeholder="e.g. AirPods, ID Card, Library..."
+              />
+            </div>
+            <button type="submit" class="btn btn-gold" style="width:100%;">Search Campus Listings</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="section-header">
+        <h2>Recently Reported Items</h2>
+        <a href="/browse.html" class="btn btn-primary btn-sm">View All &amp; Filter</a>
+      </div>
+
+      <div class="category-chips" id="categoryChips">
+        <button type="button" class="chip active" data-category="all">All Categories</button>
+        <button type="button" class="chip" data-category="Electronics">Electronics</button>
+        <button type="button" class="chip" data-category="Books">Books</button>
+        <button type="button" class="chip" data-category="ID Cards">ID Cards</button>
+        <button type="button" class="chip" data-category="Bags">Bags</button>
+        <button type="button" class="chip" data-category="Accessories">Accessories</button>
+        <button type="button" class="chip" data-category="Keys">Keys</button>
+        <button type="button" class="chip" data-category="Other">Other</button>
+      </div>
+
+      <div id="homeAlert" class="alert"></div>
+      <div id="recentItemsGrid" class="items-grid">
+        <div class="empty-state">Loading recent campus listings...</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Sai University &mdash; Campus Lost &amp; Found Portal | School of Computing and Data Science</p>
+  </footer>
+
+  <script type="module" src="/js/home.js"></script>
+</body>
+</html>
